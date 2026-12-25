@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { api, errorMessageHandler } from "@/lib/api";
 import { useAuthStore } from "@/stores/authStore";
 import type { AuthResponse } from "@syncdesk/shared";
-import { API_URL } from "@/constants/appConstant";
+import { API_URL, APP_ROUTE_NAMES } from "@/constants/appConstant";
 
 const useLoginForm = () => {
   const navigate = useNavigate();
@@ -47,11 +47,8 @@ const useLoginForm = () => {
 
       toast.success(`Logged in as, ${user.fullName}!`);
 
-      if (user.role === "ADMIN") {
-        navigate("/admin/orgs");
-      } else {
-        navigate("/dashboard");
-      }
+      navigate(`/${APP_ROUTE_NAMES.DASHBOARD}`);
+
     } catch (err: unknown) {
       const errorMessage = errorMessageHandler(
         "Failed to sign in. Please check your credentials.",
@@ -71,7 +68,7 @@ const useLoginForm = () => {
   };
 
   const handleNavigateToRegister = () => {
-    navigate("/register");
+    navigate(`/${APP_ROUTE_NAMES.REGISTER_ORG}`);
   };
 
   return {
