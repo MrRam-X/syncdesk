@@ -18,10 +18,11 @@ import ProjectsPage from "@/pages/ProjectsPage";
 import SprintsPage from "@/pages/SprintsPage";
 import TasksPage from "@/pages/TasksPage";
 import PlannerPage from "@/pages/PlannerPage";
-import EmployeesPage from "@/pages/EmployeesPage";
+import OwnerEmployeesPage from "@/pages/OwnerEmployeesPage";
 import AdminOrganizationsPage from "@/pages/AdminOrganizationsPage";
 import AdminOrganizationDetailsPage from "@/pages/AdminOrganizationDetailsPage";
 import { APP_ROUTE_NAMES } from "./constants/appConstant";
+import OwnerEmployeeDetailsPage from "./pages/OwnerEmployeeDetailsPage";
 
 const App: FC = () => {
   const [showColdStart, setShowColdStart] = useState(false);
@@ -110,10 +111,20 @@ const App: FC = () => {
               path={`/${EMPLOYEES}`}
               element={
                 <ProtectedRoute allowedRoles={["OWNER"]}>
-                  <EmployeesPage />
+                  <OwnerEmployeesPage />
                 </ProtectedRoute>
               }
             />
+
+            <Route
+              path={`/${EMPLOYEES}/:empId`}
+              element={
+                <ProtectedRoute allowedRoles={["OWNER"]}>
+                  <OwnerEmployeeDetailsPage />
+                </ProtectedRoute>
+              }
+            />  
+
             <Route
               path={`/${ORGANIZATIONS}`}
               element={

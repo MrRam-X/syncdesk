@@ -7,10 +7,23 @@ import {
   UserX,
   Pencil,
 } from "lucide-react";
-import { type EmployeeRowItem } from "./EmployeeTable";
+
+// Note: EmployeeData is temporary need to refactor once full api integrated
+interface EmployeeData {
+  id: string;
+  name: string;
+  initials: string;
+  role: string;
+  email: string;
+  roleColor: string;
+  status: string;
+  joined: string;
+  projects: string[];
+  bg: string;
+}
 
 interface EmployeeDetailsProps {
-  employee: EmployeeRowItem;
+  employee: EmployeeData;
   onBack: () => void;
   onEditRole?: () => void;
   onDeactivate?: () => void;
