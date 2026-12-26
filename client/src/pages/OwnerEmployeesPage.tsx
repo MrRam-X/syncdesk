@@ -1,10 +1,10 @@
 import { type FC, useState } from "react";
-import AppShell from "@/components/layout/AppShell";
-import Employees from "@/features/employees";
 import { type NavItem } from "@/components/layout/Sidebar";
 import { type ProjectOption } from "@/components/layout/Navbar";
+import AppShell from "@/components/layout/AppShell";
+import Employees from "@/features/owner/employees";
 
-const EmployeesPage: FC = () => {
+const OwnerEmployeesPage: FC = () => {
   const [currentNav, setCurrentNav] = useState<NavItem>("projects");
   const [currentProject, setCurrentProject] = useState<ProjectOption>({
     name: "Payments Engine",
@@ -32,4 +32,4 @@ const EmployeesPage: FC = () => {
   );
 };
 
-export default EmployeesPage;
+export default OwnerEmployeesPage;

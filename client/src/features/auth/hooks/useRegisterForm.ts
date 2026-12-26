@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { api, errorMessageHandler } from "@/lib/api";
 import type { AuthResponse } from "@syncdesk/shared";
-import { API_URL } from "@/constants/appConstant";
+import { API_URL, APP_ROUTE_NAMES } from "@/constants/appConstant";
 
 const useRegisterForm = () => {
   const navigate = useNavigate();
@@ -63,7 +63,7 @@ const useRegisterForm = () => {
         toast.success(`${orgName} successfully registered!`);
       }
 
-      navigate("/login");
+      navigate(`/${APP_ROUTE_NAMES.LOGIN}`);
     } catch (err: unknown) {
       const errorMessage = errorMessageHandler(
         "Registration failed. Please verify your details.",
@@ -77,7 +77,7 @@ const useRegisterForm = () => {
   };
 
   const handleNavigateToLogin = () => {
-    navigate("/login");
+    navigate(`/${APP_ROUTE_NAMES.LOGIN}`);
   };
 
   return {
